@@ -23,9 +23,10 @@
   <meta name="twitter:description" content="Venue mil gaya. Lehenga sorted. Date finally aa gayi. Sherwani? Bhagwan bharose." />
   <meta name="twitter:image" content="https://sidshali.love/og.jpg" />
 
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%AA%94%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Marcellus&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Marcellus&display=swap" rel="stylesheet" />
 
   <style>
     :root{
@@ -53,7 +54,9 @@
     .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
     /* ---------- Shared ---------- */
-    .eyebrow{font-family:var(--caps);font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+    .eyebrow{font-family:var(--caps);font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);text-wrap:balance}
+    .title,.error-code,.hero-eyebrow,.lede,.event-desc{text-wrap:balance}
+    @media (max-width:480px){.eyebrow{letter-spacing:.24em}.hero-eyebrow{letter-spacing:.16em}.hero-eyebrow::before,.hero-eyebrow::after{display:none}}
     .title{font-family:var(--serif);font-weight:500;color:var(--wine-deep);font-size:clamp(38px,6.5vw,58px);line-height:1.05;margin-top:10px}
     .title em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--gold);font-size:1.15em}
     .section{padding:96px 16px;text-align:center;position:relative}
@@ -410,7 +413,7 @@
 
     /* ---------- Footer ---------- */
     footer{padding:80px 16px calc(60px + env(safe-area-inset-bottom));text-align:center}
-    .closing{font-family:var(--script);font-size:clamp(44px,10vw,64px);color:var(--wine);line-height:1.1}
+    .closing{font-family:var(--script);font-size:clamp(44px,10vw,64px);color:var(--wine);line-height:1.1;margin-top:14px}
     .blessing{margin-top:10px;color:var(--muted);font-style:italic}
     .private-note{margin:34px auto 0;max-width:460px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
     .domain{margin-top:18px;font-family:var(--caps);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
@@ -556,7 +559,7 @@
     <section class="section save" id="save-the-date">
       <div class="narrow reveal">
         <p class="eyebrow">Calendar nikaal lo, please</p>
-        <h2 class="title">Date chahiye? <em>Scratch karo.</em></h2>
+        <h2 class="title">Date chahiye? <em>Scratch to reveal.</em></h2>
 
         <div class="scratch" id="scratch">
           <div class="scratch-under">
@@ -565,21 +568,21 @@
           </div>
           <canvas aria-hidden="true"></canvas>
         </div>
-        <button class="scratch-skip" id="scratchSkip" type="button">Ya phir seedha yahan tap karo</button>
+        <button class="scratch-skip" id="scratchSkip" type="button">Or tap here to reveal</button>
 
         <div class="after-reveal" id="afterReveal">
           <div>
             <div class="countdown" id="countdown" role="timer" aria-live="off">
-              <div class="unit"><b data-u="d">00</b><span>Din</span></div>
-              <div class="unit"><b data-u="h">00</b><span>Ghante</span></div>
-              <div class="unit"><b data-u="m">00</b><span>Minute</span></div>
-              <div class="unit"><b data-u="s">00</b><span>Second</span></div>
+              <div class="unit"><b data-u="d">00</b><span>Days</span></div>
+              <div class="unit"><b data-u="h">00</b><span>Hours</span></div>
+              <div class="unit"><b data-u="m">00</b><span>Minutes</span></div>
+              <div class="unit"><b data-u="s">00</b><span>Seconds</span></div>
             </div>
             <p class="countdown-note" id="countdownNote">bas itna time bacha hai. Sherwani wale, sun rahe ho?</p>
 
             <button class="btn ghost cal-btn" id="addCal" type="button">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-              Calendar mein daal lo
+              Mark your calendar
             </button>
           </div>
         </div>
@@ -630,8 +633,8 @@
             <div class="event-art" id="artHaldi" aria-hidden="true"></div>
             <p class="event-day">Sunday · 21 February 2027</p>
             <h3>Haldi</h3>
-            <span class="event-time">Dopahar</span>
-            <p class="event-desc">Haldi lagegi, photos khichengi, aur koi na koi zaroor poora peela ho jayega. Achhe kapde ghar pe chhod ke aana.</p>
+            <span class="event-time">Noon</span>
+            <p class="event-desc">Turmeric, flowers and far too many photos. Someone will definitely end up completely yellow, so leave your best clothes at home.</p>
           </article>
 
           <article class="event sangeet reveal">
@@ -657,8 +660,8 @@
             </div>
             <p class="event-day">Sunday · 21 February 2027</p>
             <h3>Sangeet</h3>
-            <span class="event-time">Raat</span>
-            <p class="event-desc">Gaana, naach, aur family ke woh performances jo saal bhar yaad rahenge. Practice abhi se shuru kar do.</p>
+            <span class="event-time">Night</span>
+            <p class="event-desc">Music, dancing, and family performances we'll be talking about all year. Start practising now.</p>
           </article>
 
           <article class="event wedding reveal">
@@ -680,8 +683,8 @@
             </div>
             <p class="event-day">Monday · 22 February 2027</p>
             <h3>The Wedding</h3>
-            <span class="event-time">Raat</span>
-            <p class="event-desc">Phere, mandap, aur finally woh pal jiske liye yeh poori website bani hai. Is din toh late mat aana.</p>
+            <span class="event-time">Night</span>
+            <p class="event-desc">The pheras, the mandap, and the moment this whole website was built for. Please don't be late for this one.</p>
           </article>
         </div>
       </div>
@@ -712,11 +715,10 @@
           <div class="venue-actions" id="venueActions">
             <a class="btn" id="mapLink" href="#" target="_blank" rel="noopener noreferrer" hidden>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-              Rasta dikhao
+              Open in Maps
             </a>
             <p class="venue-pending" id="mapPending">Map link jaldi yahan aayega.</p>
           </div>
-          <p class="venue-tip">Button dabao, seedha venue par pahucho.</p>
         </div>
       </div>
     </section>
@@ -1017,7 +1019,7 @@
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.font = "15px Marcellus, serif";
-        ctx.fillText("✦   S C R A T C H   K A R O   ✦", r.width / 2, r.height / 2);
+        ctx.fillText("✦   S C R A T C H   T O   R E V E A L   ✦", r.width / 2, r.height / 2);
       }
       function pos(e) {
         var r = canvas.getBoundingClientRect();
