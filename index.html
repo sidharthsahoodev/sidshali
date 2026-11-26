@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#4a1420" />
-  <title>Sidharth &amp; Vaishali · Wedding Invitation</title>
-  <meta name="description" content="With the blessings of our elders, Sidharth and Vaishali invite you to their wedding celebrations on 21 and 22 February 2027 at Landmark Resorts." />
+  <title>Sidharth &amp; Vaishali | SidShali.love</title>
+  <meta name="description" content="Sidharth aur Vaishali ki shaadi pakki hai. Venue mil gaya. Lehenga sorted. Date finally aa gayi. Sherwani? Bhagwan bharose." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href="https://sidshali.love/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sidshali.love/" />
   <meta property="og:site_name" content="sidshali.love" />
-  <meta property="og:title" content="Sidharth &amp; Vaishali · Wedding Invitation" />
-  <meta property="og:description" content="21 &amp; 22 February 2027 · Landmark Resorts. You are cordially invited." />
+  <meta property="og:title" content="Sidharth &amp; Vaishali | SidShali.love" />
+  <meta property="og:description" content="Venue mil gaya. Lehenga sorted. Date finally aa gayi. Sherwani? Bhagwan bharose." />
   <meta property="og:image" content="https://sidshali.love/og.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Wedding invitation of Sidharth and Vaishali, 21 and 22 February 2027" />
+  <meta property="og:image:width" content="1211" />
+  <meta property="og:image:height" content="636" />
+  <meta property="og:image:alt" content="Sidharth and Vaishali wedding announcement" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Sidharth &amp; Vaishali · Wedding Invitation" />
-  <meta name="twitter:description" content="21 &amp; 22 February 2027 · Landmark Resorts. You are cordially invited." />
+  <meta name="twitter:title" content="Sidharth &amp; Vaishali | SidShali.love" />
+  <meta name="twitter:description" content="Venue mil gaya. Lehenga sorted. Date finally aa gayi. Sherwani? Bhagwan bharose." />
   <meta name="twitter:image" content="https://sidshali.love/og.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -116,7 +116,7 @@
     }
     .env-art{position:absolute;inset:0;width:100%;height:100%}
     .env-invite{
-      position:absolute;left:0;right:0;bottom:9%;text-align:center;font-family:var(--script);font-size:clamp(30px,8.4vw,42px);line-height:1.2;
+      position:absolute;left:14%;right:14%;bottom:9.5%;text-align:center;font-family:var(--script);font-size:clamp(23px,6.3vw,33px);line-height:1.2;white-space:nowrap;
       background:linear-gradient(100deg,#b8904f 20%,#f7e8bb 38%,#d4ae68 52%,#b8904f 75%) 0 0/250% 100%;
       -webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 5s linear infinite
     }
@@ -334,6 +334,80 @@
     .thanks p{color:var(--muted);margin-top:10px;font-size:19px}
     .thanks button{margin-top:22px;background:none;border:0;font:inherit;font-size:16px;color:var(--wine);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
+    /* ---------- Hero (casual) ---------- */
+    .hero-eyebrow{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--caps);font-size:clamp(12px,3.2vw,14px);letter-spacing:.24em;text-transform:uppercase;color:var(--wine)}
+    .hero-eyebrow::before,.hero-eyebrow::after{content:"✦";font-size:9px;color:var(--gold)}
+    .hero-domain{font-family:var(--caps);font-size:13px;letter-spacing:.22em;color:var(--muted);margin-top:6px}
+    .hero-domain span{color:var(--wine)}
+
+    /* ---------- Error 404 card ---------- */
+    .news{padding-top:72px}
+    .announce{padding:40px clamp(20px,6vw,44px) 34px;background:rgba(255,252,245,.92);border:1px solid var(--line);border-radius:18px;box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--line),0 24px 60px rgba(74,20,32,.08)}
+    .error-code{font-family:var(--caps);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+    .error-code b{font-weight:400;color:var(--wine)}
+    .announce-title{font-family:var(--serif);font-weight:500;color:var(--wine-deep);font-size:clamp(34px,7vw,50px);line-height:1.05;margin-top:12px}
+    .announce-title em{display:block;font-family:var(--script);font-style:normal;font-weight:400;color:var(--gold);font-size:1.12em}
+    .status-lines{list-style:none;margin:24px auto 0;max-width:360px;text-align:left}
+    .status-lines li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 2px;border-bottom:1px dashed var(--line);font-size:19px;
+      opacity:0;transform:translateX(-14px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+    .status-lines b{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:17px;color:var(--wine)}
+    .status-lines b::before{content:"";flex:none;width:20px;height:20px;border-radius:50%}
+    .status-lines .ok::before{transform:scale(0);transition:transform .45s cubic-bezier(.2,1.6,.4,1);
+      background:var(--wine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5 5 9l5-6' fill='none' stroke='%23fbf6ec' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+    .status-lines .meh{color:var(--muted);font-style:italic;font-weight:500}
+    .status-lines .meh::before{box-sizing:border-box;border:2px solid var(--line);border-top-color:var(--gold);animation:spin .9s linear infinite}
+    .announce.in .status-lines li{opacity:1;transform:none}
+    .announce.in .status-lines .ok::before{transform:scale(1)}
+    .status-lines li:nth-child(1),.status-lines li:nth-child(1) .ok::before{transition-delay:.45s}
+    .status-lines li:nth-child(2),.status-lines li:nth-child(2) .ok::before{transition-delay:.8s}
+    .status-lines li:nth-child(3),.status-lines li:nth-child(3) .ok::before{transition-delay:1.15s}
+    .status-lines li:nth-child(4){transition-delay:1.6s}
+    .announce-foot{margin-top:22px;font-size:20px;color:var(--muted);opacity:0;transform:translateY(8px);transition:opacity .8s ease 2.2s,transform .8s ease 2.2s}
+    .announce-foot strong{color:var(--wine)}
+    .announce.in .announce-foot{opacity:1;transform:none}
+
+    /* ---------- Planning: loading bar + checklist ---------- */
+    .loading{margin:38px auto 0;max-width:540px;text-align:left}
+    .loading-top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--caps);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--wine)}
+    .loading-top b{font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:0;color:var(--wine-deep);font-variant-numeric:tabular-nums}
+    .bar{position:relative;height:12px;margin-top:6px;border-radius:999px;background:rgba(176,138,74,.16);overflow:hidden;box-shadow:inset 0 1px 2px rgba(74,20,32,.12)}
+    .bar i{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--gold),#e6c983 55%,var(--wine));transition:width 2.6s cubic-bezier(.2,.8,.2,1)}
+    .bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent) no-repeat;background-size:35% 100%;animation:barShine 1.8s ease-in-out infinite}
+    @keyframes barShine{from{background-position:-40% 0}to{background-position:140% 0}}
+    .loading.go .bar i{width:92%}
+    .loading-note{margin-top:10px;font-style:italic;color:var(--muted);font-size:17px;opacity:0;transform:translateY(6px);transition:opacity .6s ease 2.5s,transform .6s ease 2.5s}
+    .loading.go .loading-note{opacity:1;transform:none}
+    .checklist{list-style:none;margin:34px auto 0;max-width:620px;border-top:1px solid var(--line);text-align:left}
+    .checklist li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:15px 4px;border-bottom:1px solid var(--line);
+      opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+    .checklist.in li{opacity:1;transform:none}
+    .checklist li:nth-child(2){transition-delay:.07s}.checklist li:nth-child(3){transition-delay:.14s}.checklist li:nth-child(4){transition-delay:.21s}
+    .checklist li:nth-child(5){transition-delay:.28s}.checklist li:nth-child(6){transition-delay:.35s}.checklist li:nth-child(7){transition-delay:.42s}
+    .checklist li:nth-child(8){transition-delay:.49s}.checklist li:nth-child(9){transition-delay:.56s}
+    .checklist .no{font-family:var(--caps);font-size:11px;color:var(--gold);letter-spacing:.08em}
+    .checklist .item{font-family:var(--serif);font-weight:600;font-size:22px;color:var(--wine-deep);line-height:1.2}
+    .checklist .pending .item{color:var(--muted)}
+    .checklist .tag{font-family:var(--caps);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);white-space:nowrap}
+    .checklist .done .tag{color:var(--wine);border-color:rgba(110,31,48,.35)}
+    .checklist .done .tag::before{content:"✓ ";color:var(--gold)}
+    .checklist .pending .tag::before{content:"○ ";color:var(--gold)}
+
+    /* ---------- Plot twist ---------- */
+    .punchline{position:relative;overflow:hidden;padding:120px 16px;text-align:center;color:var(--paper);background:linear-gradient(180deg,var(--wine-deep),var(--wine-night))}
+    .punchline::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(216,188,130,.12) 1px,transparent 1.3px) 0 0/20px 20px;pointer-events:none}
+    .punchline-inner{position:relative;width:min(760px,100%);margin:0 auto}
+    .punchline .eyebrow{color:var(--gold-soft)}
+    .punchline h2{font-family:var(--serif);font-weight:500;font-size:clamp(46px,9vw,88px);line-height:.98;letter-spacing:-.02em;margin-top:14px}
+    .punchline h2 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--gold-soft)}
+    .punchline p{margin-top:24px;color:rgba(251,246,236,.74);font-size:18px;line-height:1.8}
+    .stamp{position:absolute;right:clamp(0px,2vw,24px);top:-56px;font-family:var(--caps);font-size:clamp(15px,3.4vw,21px);letter-spacing:.2em;text-transform:uppercase;
+      color:#e9c987;border:3px double #e9c987;border-radius:8px;padding:8px 14px;opacity:0;transform:rotate(-12deg) scale(2.4);
+      transition:transform .42s cubic-bezier(.3,1.6,.5,1) .9s,opacity .18s ease .9s}
+    .punchline-inner.in .stamp{opacity:.92;transform:rotate(-12deg) scale(1)}
+    @media (max-width:600px){.stamp{top:-78px}}
+
+    .venue-tip{margin-top:14px;font-size:16px;font-style:italic;color:var(--muted)}
+
     /* ---------- Footer ---------- */
     footer{padding:80px 16px calc(60px + env(safe-area-inset-bottom));text-align:center}
     .closing{font-family:var(--script);font-size:clamp(44px,10vw,64px);color:var(--wine);line-height:1.1}
@@ -418,7 +492,7 @@
               <circle cx="32" cy="188" r="1.2"/><circle cx="258" cy="188" r="1.2"/>
             </g>
           </svg>
-          <span class="env-invite">You are invited</span>
+          <span class="env-invite">Shaadi ka card aaya hai</span>
         </span>
         <span class="env-flap" aria-hidden="true">
           <svg viewBox="0 0 290 200" preserveAspectRatio="none">
@@ -429,7 +503,7 @@
         <span class="env-seal" aria-hidden="true"><svg viewBox="0 0 100 100" id="sealArt"></svg></span>
       </button>
     </div>
-    <p class="env-hint"><span>Tap to open</span></p>
+    <p class="env-hint"><span>Kholo na</span></p>
   </div>
 
   <!-- Hero -->
@@ -446,31 +520,43 @@
         <path d="M12 29.5c5 5 12 7.5 20 7.5s15-2.5 20-7.5" fill="none" stroke="#f3e2b3" stroke-width="1" stroke-dasharray="1.5 2.5" stroke-linecap="round"/>
         <circle cx="32" cy="33.5" r="1.8" fill="#f3e2b3"/>
       </svg>
-      <p class="invocation" lang="sa">॥ श्री गणेशाय नमः ॥</p>
-      <p class="shloka" lang="sa">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br />निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
-
+      <p class="hero-eyebrow">Achha, suno. Wedding news hai.</p>
       <div class="divider" aria-hidden="true"><svg><use href="#lotus"/></svg></div>
-
-      <p class="invite-line">With the blessings of our elders,<br />we joyfully invite you to the wedding of</p>
       <h1 class="names"><span>Sidharth</span><span class="amp">&amp;</span><span>Vaishali</span></h1>
-
+      <p class="hero-domain"><span>sidshali</span>.love</p>
       <div class="divider" aria-hidden="true"><svg><use href="#lotus"/></svg></div>
-
-      <a class="hero-date" href="#save-the-date"><span class="date-hidden">The auspicious date awaits you below</span><span class="date-shown">21 &amp; 22 February 2027</span></a>
+      <a class="hero-date" href="#save-the-date"><span class="date-hidden">Date? Neeche scratch karke milegi</span><span class="date-shown">21 &amp; 22 February 2027</span></a>
     </div>
 
-    <a class="scroll-cue" href="#save-the-date">
-      Scroll down
+    <a class="scroll-cue" href="#news">
+      Neeche bhi thoda drama hai
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </a>
   </header>
 
   <main>
+    <!-- Error 404 -->
+    <section class="section news" id="news">
+      <div class="narrow">
+        <div class="announce reveal">
+          <p class="error-code">Error 404 · Shaadi Not Found? <b>Ab mil gayi.</b></p>
+          <h2 class="announce-title">Accha, ab <em>shaadi ho rahi hai.</em></h2>
+          <ul class="status-lines">
+            <li><span>Venue?</span><b class="ok">Mil gaya</b></li>
+            <li><span>Lehenga?</span><b class="ok">Sorted</b></li>
+            <li><span>Date?</span><b class="ok">Finally</b></li>
+            <li><span>Sherwani?</span><b class="meh">Bhagwan bharose</b></li>
+          </ul>
+          <p class="announce-foot">But haan, <strong>shaadi pakki hai.</strong> ❤️</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Save the date -->
     <section class="section save" id="save-the-date">
       <div class="narrow reveal">
-        <p class="eyebrow">Save the date</p>
-        <h2 class="title">Mark your <em>calendar</em></h2>
+        <p class="eyebrow">Calendar nikaal lo, please</p>
+        <h2 class="title">Date chahiye? <em>Scratch karo.</em></h2>
 
         <div class="scratch" id="scratch">
           <div class="scratch-under">
@@ -479,24 +565,53 @@
           </div>
           <canvas aria-hidden="true"></canvas>
         </div>
-        <button class="scratch-skip" id="scratchSkip" type="button">Or tap here to reveal</button>
+        <button class="scratch-skip" id="scratchSkip" type="button">Ya phir seedha yahan tap karo</button>
 
         <div class="after-reveal" id="afterReveal">
           <div>
-        <div class="countdown" id="countdown" role="timer" aria-live="off">
-          <div class="unit"><b data-u="d">00</b><span>Days</span></div>
-          <div class="unit"><b data-u="h">00</b><span>Hours</span></div>
-          <div class="unit"><b data-u="m">00</b><span>Minutes</span></div>
-          <div class="unit"><b data-u="s">00</b><span>Seconds</span></div>
-        </div>
-        <p class="countdown-note" id="countdownNote">until the celebrations begin</p>
+            <div class="countdown" id="countdown" role="timer" aria-live="off">
+              <div class="unit"><b data-u="d">00</b><span>Din</span></div>
+              <div class="unit"><b data-u="h">00</b><span>Ghante</span></div>
+              <div class="unit"><b data-u="m">00</b><span>Minute</span></div>
+              <div class="unit"><b data-u="s">00</b><span>Second</span></div>
+            </div>
+            <p class="countdown-note" id="countdownNote">bas itna time bacha hai. Sherwani wale, sun rahe ho?</p>
 
-        <button class="btn ghost cal-btn" id="addCal" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-          Add to calendar
-        </button>
+            <button class="btn ghost cal-btn" id="addCal" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+              Calendar mein daal lo
+            </button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Planning status -->
+    <section class="section planning" id="status">
+      <div class="narrow">
+        <div class="reveal">
+          <p class="eyebrow">Wedding planning ka haal</p>
+          <h2 class="title">Kuch cheezein <em>sorted hain.</em></h2>
+          <p class="lede">Baaki bas 10,000 chhoti moti cheezein figure out karni hain. Give or take.</p>
+        </div>
+
+        <div class="loading" id="loading">
+          <div class="loading-top"><span>Shaadi loading…</span><b id="loadPct">0%</b></div>
+          <div class="bar"><i></i></div>
+          <p class="loading-note">92% pe atka hua hai. Reason: sherwani.</p>
+        </div>
+
+        <ul class="checklist reveal">
+          <li class="done"><span class="no">01</span><span class="item">Domain</span><span class="tag">Done</span></li>
+          <li class="done"><span class="no">02</span><span class="item">Wedding date</span><span class="tag">Confirmed</span></li>
+          <li class="done"><span class="no">03</span><span class="item">Venue</span><span class="tag">Finalized</span></li>
+          <li class="done"><span class="no">04</span><span class="item">Lehenga</span><span class="tag">Finalized</span></li>
+          <li class="done"><span class="no">05</span><span class="item">Event schedule</span><span class="tag">Confirmed</span></li>
+          <li class="done"><span class="no">06</span><span class="item">RSVP form</span><span class="tag">Live</span></li>
+          <li class="pending"><span class="no">07</span><span class="item">Sherwani</span><span class="tag">TBD</span></li>
+          <li class="pending"><span class="no">08</span><span class="item">Catering &amp; decor</span><span class="tag">In progress</span></li>
+          <li class="pending"><span class="no">09</span><span class="item">The other 10,000 things</span><span class="tag">In progress</span></li>
+        </ul>
       </div>
     </section>
 
@@ -504,8 +619,9 @@
     <section class="section events" id="events">
       <div class="wrap">
         <div class="reveal">
-          <p class="eyebrow">The celebrations</p>
-          <h2 class="title">Order of <em>events</em></h2>
+          <p class="eyebrow">Kab, kya, kahan</p>
+          <h2 class="title">Dates mil gayi. <em>Ab free rehna.</em></h2>
+          <p class="lede">Exact timings bhi aa jayenge. Filhaal bas din aur raat yaad rakho.</p>
           <div class="divider" aria-hidden="true"><svg><use href="#lotus"/></svg></div>
         </div>
 
@@ -514,8 +630,8 @@
             <div class="event-art" id="artHaldi" aria-hidden="true"></div>
             <p class="event-day">Sunday · 21 February 2027</p>
             <h3>Haldi</h3>
-            <span class="event-time">Noon</span>
-            <p class="event-desc">A golden beginning, blessed with turmeric, flowers and the warmth of family.</p>
+            <span class="event-time">Dopahar</span>
+            <p class="event-desc">Haldi lagegi, photos khichengi, aur koi na koi zaroor poora peela ho jayega. Achhe kapde ghar pe chhod ke aana.</p>
           </article>
 
           <article class="event sangeet reveal">
@@ -541,8 +657,8 @@
             </div>
             <p class="event-day">Sunday · 21 February 2027</p>
             <h3>Sangeet</h3>
-            <span class="event-time">Night</span>
-            <p class="event-desc">An evening of music, dance and togetherness, as two families come together.</p>
+            <span class="event-time">Raat</span>
+            <p class="event-desc">Gaana, naach, aur family ke woh performances jo saal bhar yaad rahenge. Practice abhi se shuru kar do.</p>
           </article>
 
           <article class="event wedding reveal">
@@ -564,32 +680,43 @@
             </div>
             <p class="event-day">Monday · 22 February 2027</p>
             <h3>The Wedding</h3>
-            <span class="event-time">Night</span>
-            <p class="event-desc">The sacred vows around the holy fire, with your blessings beside us.</p>
+            <span class="event-time">Raat</span>
+            <p class="event-desc">Phere, mandap, aur finally woh pal jiske liye yeh poori website bani hai. Is din toh late mat aana.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- Plot twist -->
+    <section class="punchline" aria-label="Plot twist">
+      <div class="punchline-inner reveal">
+        <p class="eyebrow">Plot twist, finally</p>
+        <h2>Pehle domain tha.<br /><em>Ab shaadi bhi hai.</em></h2>
+        <p>Website pehle bani thi, planning baad mein shuru hui. Ab venue hai, lehenga hai, dates hain.<br />Bas sherwani wale department mein abhi kaam chal raha hai.</p>
+        <span class="stamp" aria-hidden="true">Approved ✓</span>
       </div>
     </section>
 
     <!-- Venue -->
     <section class="section" id="venue">
       <div class="narrow reveal">
-        <p class="eyebrow">The venue</p>
-        <h2 class="title">Where we <em>celebrate</em></h2>
+        <p class="eyebrow">Venue toh book kar liya</p>
+        <h2 class="title">Milte hain <em>yahan.</em></h2>
         <div class="venue-card">
           <svg class="venue-icon" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
             <path d="M28 4c3 3 4 5 4 7H24c0-2 1-4 4-7z"/><path d="M14 22c0-6 6-11 14-11s14 5 14 11"/><path d="M10 22h36v4H10z"/>
             <path d="M14 26v22M42 26v22M22 48V34a6 6 0 0 1 12 0v14"/><path d="M6 48h44"/>
           </svg>
           <p class="venue-name">Landmark Resorts</p>
-          <p class="venue-note">All celebrations will be held at the resort.</p>
+          <p class="venue-note">Saare functions yahin hain. Ek hi jagah, zero confusion.</p>
           <div class="venue-actions" id="venueActions">
             <a class="btn" id="mapLink" href="#" target="_blank" rel="noopener noreferrer" hidden>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-              Get directions
+              Rasta dikhao
             </a>
-            <p class="venue-pending" id="mapPending">Directions will be shared here soon.</p>
+            <p class="venue-pending" id="mapPending">Map link jaldi yahan aayega.</p>
           </div>
+          <p class="venue-tip">Button dabao, seedha venue par pahucho.</p>
         </div>
       </div>
     </section>
@@ -683,10 +810,10 @@
   </main>
 
   <footer>
-    <p class="eyebrow">With love</p>
+    <p class="eyebrow">Abhi picture baaki hai, mere dost</p>
     <p class="closing">Sidharth &amp; Vaishali</p>
-    <p class="blessing">We look forward to celebrating with you.</p>
-    <p class="private-note">This invitation is meant for you personally. We kindly request you not to forward or share this link.</p>
+    <p class="blessing">Milte hain shaadi mein. Tab tak free rehna.</p>
+    <p class="private-note"><strong>Ek zaroori si baat:</strong> yeh link sirf un logon ke liye hai jinhe humne personally invite kiya hai. Please isse forward mat karna, aur kisi WhatsApp group mein post mat karna. Agar humne tumhe directly bheja hai, toh jaan ke bheja hai. Thank you for understanding. ❤️</p>
     <p class="domain">sidshali.love</p>
   </footer>
 
@@ -890,7 +1017,7 @@
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.font = "15px Marcellus, serif";
-        ctx.fillText("✦   S C R A T C H   T O   R E V E A L   ✦", r.width / 2, r.height / 2);
+        ctx.fillText("✦   S C R A T C H   K A R O   ✦", r.width / 2, r.height / 2);
       }
       function pos(e) {
         var r = canvas.getBoundingClientRect();
@@ -969,7 +1096,7 @@
         if (diff <= 0) {
           clearInterval(timer);
           $("#countdown").hidden = true;
-          $("#countdownNote").textContent = now < end ? "The celebrations have begun!" : "Thank you for celebrating with us.";
+          $("#countdownNote").textContent = now < end ? "Shaadi shuru ho gayi! Jaldi aao." : "Shaadi ho gayi. Aane ke liye thank you!";
           return;
         }
         setUnit("d", pad(Math.floor(diff / 864e5)));
@@ -1160,6 +1287,28 @@
       var f = e.target.closest(".field");
       if (f) f.classList.remove("has-error");
     });
+
+    /* ---------- "Shaadi loading…" bar: fills to 92% and gets stuck ---------- */
+    (function setupLoading() {
+      var box = $("#loading"), pct = $("#loadPct"), target = 92, started = false;
+      function run() {
+        if (started) return;
+        started = true;
+        box.classList.add("go");
+        if (reduceMotion) { pct.textContent = target + "%"; return; }
+        var t0 = performance.now(), dur = 2600;
+        (function step(now) {
+          var p = Math.min(1, (now - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
+          pct.textContent = Math.round(eased * target) + "%";
+          if (p < 1) requestAnimationFrame(step);
+        })(t0);
+      }
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en, obs) {
+          if (en[0].isIntersecting) { run(); obs.disconnect(); }
+        }, { threshold: 0.6 }).observe(box);
+      } else run();
+    })();
 
     /* ---------- Floating RSVP button ---------- */
     $("#floatRsvp").addEventListener("click", function (e) {
