@@ -24,6 +24,24 @@
   <meta name="twitter:image" content="https://sidshali.love/og-invite.jpg" />
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%AA%94%3C/text%3E%3C/svg%3E" />
+  <!-- Google Tag Manager (GTM-TFXVT4FB), which loads Google Analytics GA4 (G-BCX1GSVRMD). Off on local copies. -->
+  <script>
+    (function () {
+      var local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.track = function () {};
+      if (local) return;
+      window.gtag("js", new Date());
+      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-TFXVT4FB";
+      document.head.appendChild(s);
+      // Events never include a guest's name or message.
+      window.track = function (name, params) { window.gtag("event", name, params || {}); };
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Marcellus&display=swap" rel="stylesheet" />
@@ -472,6 +490,7 @@
     body.is-sealed .toran{transform:none}body.is-sealed .mandala{opacity:.16}</style></noscript>
 </head>
 <body class="is-sealed">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFXVT4FB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- Reusable ornaments -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -950,6 +969,7 @@
     function openInvitation() {
       if (envelope.classList.contains("is-open")) return;
       startMusic();   // the tap on the envelope is what lets the browser play sound
+      track("open_invitation");
       try { sessionStorage.setItem("sv-opened", "1"); } catch (e) {}
       window.scrollTo(0, 0);
       if (reduceMotion || !Element.prototype.animate) { unseal(); return; }
@@ -1023,10 +1043,12 @@
     musicBtn.addEventListener("click", function () {
       if (musicMuted || bgm.paused) {
         musicMuted = false;
+        track("music_toggle", { state: "on" });
         store.set("sv-muted", "0");
         startMusic();
       } else {
         musicMuted = true;
+        track("music_toggle", { state: "off" });
         store.set("sv-muted", "1");
         musicBtn.classList.add("is-off");
         stopMusic();
@@ -1190,6 +1212,7 @@
         wrap.classList.add("revealed");
         document.body.classList.add("date-revealed");
         store.set("sv-date", "1");
+        track("reveal_date");
         petals(18);
       }
       canvas.addEventListener("pointerdown", function (e) {
@@ -1255,6 +1278,7 @@
 
     /* ---------- Add to calendar (.ics) ---------- */
     $("#addCal").addEventListener("click", function () {
+      track("add_to_calendar");
       var stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
       var events = [
         ["haldi", "20270221", "20270222", "Haldi", "Noon"],
@@ -1289,6 +1313,7 @@
     if (CONFIG.mapUrl) {
       var map = $("#mapLink");
       map.href = CONFIG.mapUrl;
+      map.addEventListener("click", function () { track("get_directions", { from: "venue" }); });
       map.hidden = false;
       $("#mapPending").hidden = true;
     }
@@ -1407,6 +1432,7 @@
         .then(function () {
           store.set("sv-rsvp", JSON.stringify({ name: name, response: response }));
           setThanksText(name, response);
+          track("rsvp_submitted", { rsvp_response: response, rsvp_side: side });
           swapPanels(form, thanks, function () {
             form.reset();
             submitBtn.disabled = false;
@@ -1455,8 +1481,17 @@
       } else run();
     })();
 
+    /* ---------- Travel directions taps ---------- */
+    document.querySelectorAll(".trip-link").forEach(function (a) {
+      a.addEventListener("click", function () {
+        var origin = /origin=([^&]+)/.exec(a.getAttribute("href"));
+        track("get_directions", { from: origin ? decodeURIComponent(origin[1]).split(",")[0] : "travel" });
+      });
+    });
+
     /* ---------- Floating RSVP button ---------- */
     $("#floatRsvp").addEventListener("click", function (e) {
+      track("rsvp_button");
       e.preventDefault();
       var section = $("#rsvp");
       section.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
