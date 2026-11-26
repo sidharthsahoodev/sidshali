@@ -424,6 +424,24 @@
     .travel-note{margin-top:24px;font-style:italic;color:var(--muted);font-size:17px}
     @media (max-width:820px){.travel-grid{grid-template-columns:1fr;max-width:460px;margin-left:auto;margin-right:auto}}
 
+    /* ---------- Background music button ---------- */
+    .music-btn{
+      position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;width:48px;height:48px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--gold-soft);
+      background:var(--wine);border:1px solid rgba(216,188,130,.55);box-shadow:0 10px 26px rgba(74,20,32,.25);
+      transition:transform .2s ease,background .3s ease,opacity .5s ease
+    }
+    .music-btn:hover{transform:translateY(-2px);background:var(--wine-deep)}
+    body.is-sealed .music-btn{opacity:0;pointer-events:none}
+    .music-bars{display:flex;align-items:flex-end;gap:3px;height:16px}
+    .music-bars i{width:3px;height:100%;border-radius:2px;background:currentColor;transform-origin:bottom;animation:eq 1s ease-in-out infinite}
+    .music-bars i:nth-child(2){animation-delay:-.4s}.music-bars i:nth-child(3){animation-delay:-.7s}.music-bars i:nth-child(4){animation-delay:-.2s}
+    @keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+    .music-off{display:none;width:22px;height:22px}
+    .music-btn.is-off .music-bars{display:none}
+    .music-btn.is-off .music-off{display:block}
+    @media (prefers-reduced-motion:reduce){.music-bars i{animation:none;transform:scaleY(.7)}}
+
     /* ---------- Footer ---------- */
     footer{padding:80px 16px calc(60px + env(safe-area-inset-bottom));text-align:center}
     .closing{font-family:var(--script);font-size:clamp(44px,10vw,64px);color:var(--wine);line-height:1.1;margin-top:14px}
@@ -868,6 +886,14 @@
 
   <a class="btn float-rsvp" id="floatRsvp" href="#rsvp">RSVP</a>
 
+  <audio id="bgm" src="music/satranga.mp3" loop preload="auto"></audio>
+  <button class="music-btn is-off" id="musicBtn" type="button" aria-label="Play music" aria-pressed="false">
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <svg class="music-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/>
+    </svg>
+  </button>
+
   <script>
   (function () {
     /* ============================================================
@@ -923,6 +949,7 @@
 
     function openInvitation() {
       if (envelope.classList.contains("is-open")) return;
+      startMusic();   // the tap on the envelope is what lets the browser play sound
       try { sessionStorage.setItem("sv-opened", "1"); } catch (e) {}
       window.scrollTo(0, 0);
       if (reduceMotion || !Element.prototype.animate) { unseal(); return; }
@@ -961,6 +988,75 @@
         requestAnimationFrame(function () { ghost.remove(); });
       };
     }
+
+    /* ---------- Background music ---------- */
+    var bgm = $("#bgm"), musicBtn = $("#musicBtn");
+    var musicMuted = store.get("sv-muted") === "1", resumeOnReturn = false, fadeTimer = null;
+    var MUSIC_VOLUME = 0.6;
+
+    function renderMusic() {
+      var on = !musicMuted && !bgm.paused;
+      musicBtn.classList.toggle("is-off", !on);
+      musicBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      musicBtn.setAttribute("aria-label", on ? "Mute music" : "Play music");
+    }
+    function fadeTo(target, ms, done) {
+      clearInterval(fadeTimer);
+      var start = bgm.volume, t0 = Date.now();
+      fadeTimer = setInterval(function () {
+        var k = Math.min(1, (Date.now() - t0) / ms);
+        try { bgm.volume = start + (target - start) * k; } catch (e) {}
+        if (k >= 1) { clearInterval(fadeTimer); if (done) done(); }
+      }, 40);
+    }
+    function startMusic() {
+      if (musicMuted || !bgm.paused) { renderMusic(); return; }
+      try { bgm.volume = 0; } catch (e) {}
+      var p = bgm.play();
+      var after = function () { renderMusic(); if (!bgm.paused) fadeTo(MUSIC_VOLUME, 1800); };
+      if (p && p.then) p.then(after, renderMusic); else after();
+    }
+    function stopMusic() {
+      fadeTo(0, 400, function () { bgm.pause(); renderMusic(); });
+    }
+
+    musicBtn.addEventListener("click", function () {
+      if (musicMuted || bgm.paused) {
+        musicMuted = false;
+        store.set("sv-muted", "0");
+        startMusic();
+      } else {
+        musicMuted = true;
+        store.set("sv-muted", "1");
+        musicBtn.classList.add("is-off");
+        stopMusic();
+      }
+    });
+
+    // Returning visitors skip the envelope, so start on their first tap anywhere (unless they muted it).
+    function firstTouch(e) {
+      if (musicBtn.contains(e.target)) return;
+      document.removeEventListener("pointerdown", firstTouch, true);
+      document.removeEventListener("keydown", firstTouch, true);
+      startMusic();
+    }
+    if (openedThisSession) {
+      document.addEventListener("pointerdown", firstTouch, true);
+      document.addEventListener("keydown", firstTouch, true);
+    }
+
+    // Pause when the phone locks or the tab is hidden; carry on when they come back.
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        resumeOnReturn = !bgm.paused;
+        if (resumeOnReturn) bgm.pause();
+      } else if (resumeOnReturn && !musicMuted) {
+        bgm.play().then(renderMusic, renderMusic);
+      }
+    });
+    bgm.addEventListener("play", renderMusic);
+    bgm.addEventListener("pause", renderMusic);
+    renderMusic();
 
     function petals(count) {
       if (reduceMotion) return;
